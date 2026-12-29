@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bulk e-way bill generation from WooCommerce orders (JSON) | EWB Ready</title><meta name="description" content="Generate e-way bills in bulk for WooCommerce orders: one JSON file for up to 500 orders in the e-way bill portal&#x27;s bulk format, checked against the portal&#x27;s rules before you upload.">
+<link rel="canonical" href="https://relicshift.com/bulk-e-way-bill-woocommerce/"><meta name="theme-color" content="#0B1026"><meta name="color-scheme" content="dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=20261229d">
+<meta property="og:type" content="website"><meta property="og:title" content="Bulk e-way bill generation from WooCommerce orders (JSON) | EWB Ready">
+<meta property="og:description" content="Generate e-way bills in bulk for WooCommerce orders: one JSON file for up to 500 orders in the e-way bill portal&#x27;s bulk format, checked against the portal&#x27;s rules before you upload."><meta property="og:url" content="https://relicshift.com/bulk-e-way-bill-woocommerce/">
+<meta property="og:site_name" content="RelicShift"><meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "EWB Ready", "url": "https://relicshift.com/bulk-e-way-bill-woocommerce/", "description": "Generate e-way bills in bulk for WooCommerce orders: one JSON file for up to 500 orders in the e-way bill portal's bulk format, checked against the portal's rules before you upload.", "applicationCategory": "BusinessApplication", "operatingSystem": "WordPress with WooCommerce", "publisher": {"@type": "Organization", "name": "RelicShift", "url": "https://relicshift.com/"}, "offers": [{"@type": "Offer", "name": "EWB Ready Business", "price": "29", "priceCurrency": "USD", "url": "https://joyelgeorge.gumroad.com/l/ewb-ready-pro", "availability": "https://schema.org/InStock"}, {"@type": "Offer", "name": "EWB Ready Multi-site", "price": "79", "priceCurrency": "USD", "url": "https://joyelgeorge.gumroad.com/l/ewb-ready-pro-5-sites", "availability": "https://schema.org/InStock"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it generate e-way bills on the portal directly?", "acceptedAnswer": {"@type": "Answer", "text": "No. It makes the bulk JSON file in the portal's format; you upload it yourself on the e-way bill portal. Nothing is sent from your website to the government."}}, {"@type": "Question", "name": "Do I need GSTR-1 Ready too?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. EWB Ready uses the GST invoice that the free GSTR-1 Ready plugin makes. All three plugins are in the Pro download."}}, {"@type": "Question", "name": "Which orders need an e-way bill?", "acceptedAnswer": {"@type": "Answer", "text": "Generally goods moved with a consignment value above Rs 50,000. The E-way bills page lists invoiced orders over the threshold so nothing is missed. Check your state's rules for intra-state movement."}}, {"@type": "Question", "name": "Can I add the e-way bill number back to the order?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Paste it in and it is saved on the order and printed on the tax invoice."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RelicShift", "item": "https://relicshift.com/"}, {"@type": "ListItem", "position": 2, "name": "Products", "item": "https://relicshift.com/products/"}, {"@type": "ListItem", "position": 3, "name": "EWB Ready", "item": "https://relicshift.com/bulk-e-way-bill-woocommerce/"}]}</script>
+</head><body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<header class="chrome solid"><div class="wrap">
+<a class="brand" href="/" aria-label="RelicShift home"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2.5" y="2.5" width="22" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="9.5" y="9.5" width="22" height="22" rx="3" fill="#7A8EFF"/></svg><span>RelicShift</span></a>
+<a class="to-products" href="/products/"><span>All products</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div></header>
+<main id="main">
+<section class="wrap p-hero"><div class="txt">
+<p class="crumb"><a href="/">RelicShift</a> › <a href="/products/">Products</a> › EWB Ready</p>
+<p class="kicker">For WooCommerce</p>
+<h1>Bulk e-way bills for WooCommerce orders, in one JSON file</h1><p class="lead">Most guides on bulk e-way bill generation assume Tally or an Excel template. If your shop runs on WooCommerce, EWB Ready builds the portal&#x27;s bulk JSON straight from your orders and their GST invoices.</p>
+<div class="cta"><a class="btn" href="#free">Try for free <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="text-link" href="#pricing">See plans</a></div></div>
+<div class="vis"><div class="stagepanel"><div class="pv" data-steps="7" role="img" aria-label="EWB Ready in WooCommerce, shown in simplified form"><div class="pv-bar"><i></i><i></i><i></i><span>yourshop.in/wp-admin</span></div><div class="pv-in"><div class="pv-side"><b class="">Dashboard</b><b class="">Orders</b><b class="">Products</b><b class="">GST Returns</b><b class="on">E-way bills</b><b class="">E-invoices</b><b class="">Settings</b></div><div class="pv-main"><div class="pv-h"><strong>E-way bills</strong><span class="pv-sel">Saved transporter</span></div><div class="pv-rows"><div class="pv-row on" data-s="1"><i class="box"></i><span class="n">Order 1042 · Kochi</span><span class="st">Ready</span></div><div class="pv-row on" data-s="2"><i class="box"></i><span class="n">Order 1043 · Chennai</span><span class="st">Ready</span></div><div class="pv-row on" data-s="3"><i class="box"></i><span class="n">Order 1046 · Pune</span><span class="st">Ready</span></div><div class="pv-row on" data-s="4"><i class="box"></i><span class="n">Order 1049 · Jaipur</span><span class="st">Ready</span></div><div class="pv-row on" data-s="5"><i class="box"></i><span class="n">Order 1051 · Surat</span><span class="st">Ready</span></div></div><span class="pv-btn on" data-s="6">Download bulk JSON</span><div class="pv-chip on" data-s="7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14l2 2 4-4"/></svg><span>Bulk e-way bill file<small>Upload under e-Waybill › Generate Bulk</small></span></div></div></div></div></div><p class="cap">Shown in simplified form.</p></div></section>
+<article class="doc"><div class="doc-paper">
+<h2>How to generate e-way bills in bulk from WooCommerce</h2>
+<ol>
+<li>Install the three plugins in the download: GSTR-1 Ready (makes the GST invoice), EWB Ready and EWB Ready Pro.</li>
+<li>Save your transporter or vehicle once as a preset.</li>
+<li>Open <b>WooCommerce &gt; E-way bills</b>. It lists every invoiced order in the period that needs an e-way bill, with what to fix on each one.</li>
+<li>Select the orders (or use the bulk action on the Orders list) and download one JSON file, up to 500 orders.</li>
+<li>On the e-way bill portal, go to <b>e-Waybill &gt; Generate Bulk</b> and upload the file.</li>
+</ol>
+<h2>Checked before you upload</h2>
+<p>Each e-way bill is checked against the portal's rules first: GSTINs, PIN codes against states, HSN codes, transport mode and vehicle details, distance and invoice values. You fix problems in WooCommerce, not after the portal rejects the file.</p>
+<h2>Free plugin and Pro</h2>
+<p>The free EWB Ready plugin handles one order at a time: an e-way bill box on the order, the same checks, a one-order JSON download, and the e-way bill number saved back and printed on the invoice. <b>Pro is for when you ship more than a few orders a day:</b></p>
+<ul>
+<li>One bulk JSON for up to 500 orders</li>
+<li>The E-way bills page with every order still waiting for one</li>
+<li>Saved transporters, applied to many orders at once</li>
+<li>The e-way bill register as a CSV file for your accountant</li>
+</ul>
+<h2>Questions</h2>
+<details><summary>Does it generate e-way bills on the portal directly?</summary><p>No. It makes the bulk JSON file in the portal&#x27;s format; you upload it yourself on the e-way bill portal. Nothing is sent from your website to the government.</p></details><details><summary>Do I need GSTR-1 Ready too?</summary><p>Yes. EWB Ready uses the GST invoice that the free GSTR-1 Ready plugin makes. All three plugins are in the Pro download.</p></details><details><summary>Which orders need an e-way bill?</summary><p>Generally goods moved with a consignment value above Rs 50,000. The E-way bills page lists invoiced orders over the threshold so nothing is missed. Check your state&#x27;s rules for intra-state movement.</p></details><details><summary>Can I add the e-way bill number back to the order?</summary><p>Yes. Paste it in and it is saved on the order and printed on the tax invoice.</p></details>
+</div></article>
+<section class="pricing" id="pricing" aria-labelledby="h-pricing"><p class="eyebrow">Plans</p>
+<h2 class="h-l" id="h-pricing">Start free. Upgrade when the work grows.</h2>
+<div class="tiers"><div class="tier" id="free"><h3>Free</h3><p class="price">$0</p><p>The free EWB Ready plugin is not listed yet. Today it comes inside the Pro download.</p><span class="ghost" aria-disabled="true" style="color:var(--mut)!important;cursor:default">Coming soon on WordPress.org</span></div><div class="tier main"><h3>Business</h3><p class="price">$29<small>a year</small></p><p>1 site</p><a class="btn" href="https://joyelgeorge.gumroad.com/l/ewb-ready-pro" target="_blank" rel="noopener">Choose Business</a></div><div class="tier"><h3>Multi-site</h3><p class="price">$79<small>a year</small></p><p>Up to 5 sites</p><a class="ghost" href="https://joyelgeorge.gumroad.com/l/ewb-ready-pro-5-sites" target="_blank" rel="noopener">Choose Multi-site</a></div></div>
+<p class="fine">Prices are in US dollars; in India, Gumroad shows the price in rupees at checkout. Gumroad handles payment and tax and emails your licence key. Full refund if you reply to your receipt within 14 days.</p>
+<p class="fine">Need GSTR-1, e-invoices and e-way bills together? The <a href="/gst-pro-pack/">GST Pro Pack</a> unlocks all three Pro plugins with one key.</p></section>
+<section class="wrap" style="max-width:1040px;padding-top:70px"><p class="eyebrow">Also from RelicShift</p><div class="rel"><a href="/gstr1-json-woocommerce/"><b>GSTR-1 Ready</b>A month of orders becomes the GSTR-1 file the GST portal accepts.</a><a href="/e-invoice-woocommerce/"><b>E-Invoice Ready</b>GST e-invoices for B2B and export orders, in bulk, with no API account.</a></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="lead-col"><span class="mark"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2.5" y="2.5" width="22" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="9.5" y="9.5" width="22" height="22" rx="3" fill="#7A8EFF"/></svg>RelicShift</span>
+<p class="big">Experience the shift.</p>
+<p style="margin:22px 0 0;max-width:460px;color:var(--nt2)">RelicShift builds focused software for online businesses and for the developers who run them.</p></div>
+<div class="col"><h2>Products</h2><ul><li><a href="/gstr1-json-woocommerce/">GSTR-1 Ready</a></li><li><a href="/e-invoice-woocommerce/">E-Invoice Ready</a></li><li><a href="/bulk-e-way-bill-woocommerce/">EWB Ready</a></li><li><a href="/partial-cod-woocommerce/">CODGate</a></li><li><a href="/headerglass/">HeaderGlass</a></li><li><a href="/tabsure/">Tabsure</a></li><li><a href="/gst-pro-pack/">GST Pro Pack</a></li></ul></div>
+<div class="col"><h2>Company</h2><ul><li><a href="/products/">All products</a></li><li><a href="mailto:support@relicshift.com">support@relicshift.com</a></li></ul>
+<p style="margin:16px 0 0;font-size:14px;color:var(--nt3)">Payments and licence keys are handled by Gumroad.</p></div>
+</div><div class="wrap legal">© 2026 RelicShift</div></footer>
+<script src="/site.js?v=20261229d" defer></script>
+</body></html>

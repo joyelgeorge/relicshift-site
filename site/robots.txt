@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://relicshift.com/sitemap.xml
