@@ -11,7 +11,7 @@ PAGES = [
  "title": "GSTR-1 JSON from WooCommerce orders in one click | GSTR-1 Ready",
  "description": "Make the GSTR-1 JSON file for the GST portal straight from your WooCommerce orders: B2B, B2CS, B2CL, credit notes, HSN summary and documents issued. Plus GST Offline Tool CSVs and GSTR-3B figures.",
  "h1": "GSTR-1 JSON from your WooCommerce orders, ready to upload",
- "lead": "Stop typing GSTR-1 by hand. GSTR-1 Ready turns a month of WooCommerce orders into the JSON file the GST portal accepts under Returns > GSTR-1 > Prepare Offline > Upload.",
+ "lead": "Stop typing GSTR-1 by hand. GSTR-1 Ready turns a month of WooCommerce orders into one JSON file, built to the GST portal's Prepare Offline format and checked before you download it, for upload under Returns > GSTR-1 > Prepare Offline > Upload.",
  "offers": [("Shop, 1 site", "gstr1-ready-pro", "$29 a year", "29"),
             ("Accountant, up to 5 sites", "gstr1-ready-pro-accountant", "$79 a year", "79")],
  "sections": """

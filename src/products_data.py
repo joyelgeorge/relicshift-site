@@ -4,7 +4,7 @@ G = "https://joyelgeorge.gumroad.com/l/"
 # free: where the free version is today. url None = not listed yet, so "Try for free" leads to the product's own page.
 PRODUCTS = [
  {"id": "gstr1", "kind": "woo", "group": "For WooCommerce", "name": "GSTR-1 Ready", "path": "/gstr1-json-woocommerce/",
-  "line": "A month of orders becomes the GSTR-1 file the GST portal accepts.",
+  "line": "A month of orders becomes one GSTR-1 file, in the GST portal's format.",
   "then": "GSTR-1 typed into the portal by hand, table by table.",
   "free": {"url": None, "where": "WordPress.org", "status": "The free GSTR-1 Ready plugin is in review at WordPress.org and will be listed there once approved."},
   "plans": [("Shop", "1 site", "$29", "a year", "gstr1-ready-pro"), ("Accountant", "Up to 5 sites", "$79", "a year", "gstr1-ready-pro-accountant")]},
@@ -36,7 +36,7 @@ PRODUCTS = [
 ]
 PACK = {"id": "pack", "name": "GST Pro Pack", "path": "/gst-pro-pack/",
         "line": "GSTR-1 Ready, E-Invoice Ready and EWB Ready Pro, unlocked by one licence key.",
-        "plans": [("1 site", "Instead of $97 separately", "$69", "a year", "gst-pro-pack"), ("Up to 5 sites", "Instead of $257 separately", "$179", "a year", "gst-pro-pack-5-sites")]}
+        "plans": [("1 site", "Instead of $97 separately", "$69", "a year", "gst-pro-pack")]}  # 5-site pack (gst-pro-pack-5-sites, $179) returns once it is published on Gumroad
 
 # Detail-page text for the products without a search page of their own (from the earlier product page drafts, 29 Dec).
 EXTRA = {
@@ -116,7 +116,7 @@ EXTRA = {
 <li><b>EWB Ready Pro:</b> one bulk e-way bill JSON for up to 500 orders, with saved transporters.</li>
 </ul>
 <h2>How the key works</h2>
-<p>One licence key from Gumroad unlocks all three Pro plugins. The 1-site plan covers one WooCommerce site; the 5-site plan covers up to five, for accountants and agencies.</p>
+<p>One licence key from Gumroad unlocks all three Pro plugins. The pack covers one WooCommerce site. For several sites, each Pro plugin also has its own multi-site plan.</p>
 """,
   "faq": [("Can I start with one plugin and add the pack later?", "Yes. Each Pro plugin is also sold on its own; the pack is the lower price when you need all three."),
           ("Does it file returns for me?", "No. The plugins make the files; you upload them on the GST, e-invoice and e-way bill portals with your own login.")]},
