@@ -1,4 +1,4 @@
-# Products and plans shown on the site. Gumroad slugs as checked live on 29 Dec 2026 (pack: drafts until published).
+# Products and plans shown on the site. Gumroad slugs as checked live on 29 Dec 2026; Edge Add-ons listings (1.0.0) checked 1 Jan 2027.
 G = "https://joyelgeorge.gumroad.com/l/"
 
 # free: where the free version is today. url None = not listed yet, so "Try for free" leads to the product's own page.
@@ -26,12 +26,12 @@ PRODUCTS = [
  {"id": "headerglass", "kind": "ext", "group": "For Microsoft Edge", "name": "HeaderGlass", "path": "/headerglass/",
   "line": "Change HTTP headers per site, safely. Nothing you browse is collected.",
   "then": "A popular header tool, pulled from the stores in July 2026 over hidden data collection.",
-  "free": {"url": None, "where": "Microsoft Edge Add-ons", "status": "HeaderGlass is in Microsoft's review and will be free on Edge Add-ons once approved."},
+  "free": {"url": "https://microsoftedge.microsoft.com/addons/detail/headerglass-modify-http/anpaconplnjomplkljjedancocgimlbe", "where": "Microsoft Edge Add-ons", "status": "Free on Microsoft Edge Add-ons, with no time limit."},
   "plans": [("Pro monthly", "Up to 3 browsers", "$3.99", "a month", "headerglass-pro"), ("Pro lifetime", "Up to 3 browsers", "$39", "once", "headerglass-lifetime")]},
  {"id": "tabsure", "kind": "ext", "group": "For Microsoft Edge", "name": "Tabsure", "path": "/tabsure/",
   "line": "Tab sessions saved, with backup files on your own disk.",
   "then": "Years of saved sessions lost when browser storage changed.",
-  "free": {"url": None, "where": "Microsoft Edge Add-ons", "status": "Tabsure is in Microsoft's review and will be free on Edge Add-ons once approved."},
+  "free": {"url": "https://microsoftedge.microsoft.com/addons/detail/tabsure-session-manager/pgebbofaikbgjmaccigpelopkcaaeaeb", "where": "Microsoft Edge Add-ons", "status": "Free on Microsoft Edge Add-ons, with no time limit."},
   "plans": [("Pro", "Up to 3 browsers", "$19", "once", "tabsure-pro")]},
 ]
 PACK = {"id": "pack", "name": "GST Pro Pack", "path": "/gst-pro-pack/",
@@ -48,7 +48,7 @@ EXTRA = {
   "sections": """
 <h2>Move from ModHeader in two minutes</h2>
 <ol>
-<li>Install HeaderGlass from Microsoft Edge Add-ons (free).</li>
+<li>Install HeaderGlass from <a href="https://microsoftedge.microsoft.com/addons/detail/headerglass-modify-http/anpaconplnjomplkljjedancocgimlbe" target="_blank" rel="noopener">Microsoft Edge Add-ons</a> (free).</li>
 <li>In ModHeader, export your profiles to a file, if you still have it installed.</li>
 <li>In HeaderGlass, click <b>Import</b> and pick that file. Headers, cookies and URL filters come across.</li>
 <li>Switch profiles from the toolbar, as before.</li>
@@ -79,7 +79,7 @@ EXTRA = {
   "sections": """
 <h2>Switch from Session Buddy or OneTab</h2>
 <ol>
-<li>Install Tabsure from Microsoft Edge Add-ons (free).</li>
+<li>Install Tabsure from <a href="https://microsoftedge.microsoft.com/addons/detail/tabsure-session-manager/pgebbofaikbgjmaccigpelopkcaaeaeb" target="_blank" rel="noopener">Microsoft Edge Add-ons</a> (free).</li>
 <li>Export your sessions from Session Buddy (JSON) or OneTab (text), or copy a plain list of web addresses.</li>
 <li>In Tabsure, click <b>Import</b>. Duplicates are skipped, and a backup file is written before the import, just in case.</li>
 </ol>

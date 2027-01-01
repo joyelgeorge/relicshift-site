@@ -244,3 +244,10 @@ details p{margin:10px 0 0;color:var(--nt2)}
 }
 @media (max-width:640px){.wrap{padding:0 22px}.chrome .wrap{padding-top:14px;padding-bottom:14px}.statement{padding-top:110px}.to-products span{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hint i{animation:none}.pv,.pv *{transition:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+/* GST guides */
+.doc strong{color:var(--nt);font-weight:600}
+.doc.guide h2{font-size:clamp(28px,2.6vw,36px)}
+.doc.guide a{color:var(--sky);text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+.guides-list a{flex-basis:100%}
+.guides-list b{font-size:30px}

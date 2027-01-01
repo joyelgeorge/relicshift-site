@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B2B, B2C large or B2C small: which GSTR-1 table each WooCommerce order goes in | RelicShift</title><meta name="description" content="A plain guide for Indian WooCommerce sellers: which GSTR-1 table each website order belongs in (4A, 5, 7, 8, 9B, 12, 13), the Rs 1 lakh B2C large limit, place of supply, refunds and due dates, with official GST sources.">
+<link rel="canonical" href="https://relicshift.com/guides/gstr1-tables-for-woocommerce-orders/"><meta name="theme-color" content="#0B1026"><meta name="color-scheme" content="dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=20270101a">
+<meta property="og:type" content="website"><meta property="og:title" content="B2B, B2C large or B2C small: which GSTR-1 table each WooCommerce order goes in | RelicShift">
+<meta property="og:description" content="A plain guide for Indian WooCommerce sellers: which GSTR-1 table each website order belongs in (4A, 5, 7, 8, 9B, 12, 13), the Rs 1 lakh B2C large limit, place of supply, refunds and due dates, with official GST sources."><meta property="og:url" content="https://relicshift.com/guides/gstr1-tables-for-woocommerce-orders/">
+<meta property="og:site_name" content="RelicShift"><meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "B2B, B2C large or B2C small: which GSTR-1 table each WooCommerce order goes in", "description": "A plain guide for Indian WooCommerce sellers: which GSTR-1 table each website order belongs in (4A, 5, 7, 8, 9B, 12, 13), the Rs 1 lakh B2C large limit, place of supply, refunds and due dates, with official GST sources.", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "mainEntityOfPage": "https://relicshift.com/guides/gstr1-tables-for-woocommerce-orders/", "author": {"@type": "Organization", "name": "RelicShift", "url": "https://relicshift.com/"}, "publisher": {"@type": "Organization", "name": "RelicShift", "url": "https://relicshift.com/", "logo": {"@type": "ImageObject", "url": "https://relicshift.com/favicon.svg"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RelicShift", "item": "https://relicshift.com/"}, {"@type": "ListItem", "position": 2, "name": "GST guides", "item": "https://relicshift.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "B2B, B2C large or B2C small: which GSTR-1 table each WooCommerce order goes in", "item": "https://relicshift.com/guides/gstr1-tables-for-woocommerce-orders/"}]}</script>
+</head><body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<header class="chrome solid"><div class="wrap">
+<a class="brand" href="/" aria-label="RelicShift home"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2.5" y="2.5" width="22" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="9.5" y="9.5" width="22" height="22" rx="3" fill="#7A8EFF"/></svg><span>RelicShift</span></a>
+<a class="to-products" href="/products/"><span>All products</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div></header>
+<main id="main">
+<section class="wrap page-head"><p class="crumb"><a href="/">RelicShift</a> › <a href="/guides/">GST guides</a></p><h1 class="h-xl">B2B, B2C large or B2C small: which GSTR-1 table each WooCommerce order goes in</h1><p class="lead" style="max-width:760px">Published 29 December 2026</p></section>
+<article class="doc guide"><div class="doc-paper">
+<p>Your WooCommerce orders report shows sales. GSTR-1 wants the same sales split into tables, and each order belongs in
+exactly one of them. Most mistakes sellers make come from three things: the B2C large limit changed in 2024, the place of
+supply is the delivery state (not the billing state), and refunds are reported differently depending on the table the
+original order went in.</p>
+<p>This guide covers orders placed on your own website. Sales through Amazon, Flipkart and other marketplaces, exports
+and SEZ sales have their own tables and are not covered here.</p>
+<h2>The short answer</h2>
+<p>Ask three questions about each order:</p>
+<ol>
+<li><strong>Did the buyer give a valid GSTIN?</strong> Yes: <strong>Table 4A (B2B)</strong>, invoice by invoice.</li>
+<li><strong>No GSTIN. Was it delivered to another state, with an invoice value above Rs 1,00,000?</strong> Yes: <strong>Table 5 (B2C large)</strong>, invoice by invoice.</li>
+<li><strong>Everything else to consumers:</strong> <strong>Table 7 (B2C others, often called B2CS)</strong>, added up by state and tax rate, not invoice by invoice.</li>
+</ol>
+<p>Nil-rated and exempt items go in <strong>Table 8</strong>. Refunds go in <strong>Table 9B</strong> or are netted in Table 7 (see below). Every
+seller also fills <strong>Table 12 (HSN summary)</strong> and <strong>Table 13 (documents issued)</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Order</th>
+<th>Table</th>
+<th>How it's reported</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Buyer has a GSTIN (any state, any value)</td>
+<td>4A B2B</td>
+<td>Each invoice, with the buyer's GSTIN</td>
+</tr>
+<tr>
+<td>No GSTIN, delivered to another state, invoice value above Rs 1,00,000</td>
+<td>5 B2C large</td>
+<td>Each invoice</td>
+</tr>
+<tr>
+<td>No GSTIN, delivered to another state, invoice value up to Rs 1,00,000</td>
+<td>7 B2C others</td>
+<td>Total per state and rate</td>
+</tr>
+<tr>
+<td>No GSTIN, delivered in your own state, any value</td>
+<td>7 B2C others</td>
+<td>Total per state and rate</td>
+</tr>
+<tr>
+<td>Nil-rated, exempt or non-GST items</td>
+<td>8</td>
+<td>Totals</td>
+</tr>
+<tr>
+<td>Refund on a B2B or B2C large invoice</td>
+<td>9B credit notes</td>
+<td>Each credit note</td>
+</tr>
+<tr>
+<td>Refund on a B2C small sale</td>
+<td>7</td>
+<td>Netted off the month's total</td>
+</tr>
+</tbody>
+</table>
+<h2>The Rs 1 lakh B2C large limit (it used to be Rs 2.5 lakh)</h2>
+<p>Until July 2024, only inter-state consumer invoices above Rs 2.5 lakh had to be listed one by one. Notification
+No. 12/2024-Central Tax (10 July 2024) brought that down to <strong>Rs 1 lakh</strong>, and the GST portal's GSTR-1 manual applies
+the new limit from the August 2024 return onward. Many older blog posts and some plugins still use Rs 2.5 lakh, so
+check yours.</p>
+<p>Two details catch people out:</p>
+<ul>
+<li>The limit is on the <strong>invoice value</strong>, which includes the tax, not just the taxable value.</li>
+<li>It applies only to <strong>inter-state</strong> sales. A Rs 3 lakh sale to a consumer in your own state still goes in Table 7.</li>
+</ul>
+<h2>Place of supply: use the delivery address</h2>
+<p>Whether an order is "inter-state" depends on the place of supply. For goods that move, section 10(1)(a) of the IGST Act
+says the place of supply is "the location of the goods at the time at which the movement of goods terminates for
+delivery to the recipient". In WooCommerce terms that is the <strong>shipping address state</strong>, not the billing state. If an
+order has no separate shipping address, the billing state is the delivery state.</p>
+<p>This also decides the tax: a delivery in your own state carries CGST + SGST (or UTGST), a delivery elsewhere carries
+IGST. If your store charges CGST + SGST on an order shipped to another state, both the invoice and the GSTR-1 figures
+are wrong.</p>
+<h2>A worked example</h2>
+<p>A seller in Kerala has these website orders in November:</p>
+<table>
+<thead>
+<tr>
+<th>Order</th>
+<th>Buyer</th>
+<th>Delivered to</th>
+<th>Invoice value</th>
+<th>Goes in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#1041</td>
+<td>Company with a GSTIN</td>
+<td>Karnataka</td>
+<td>Rs 40,000</td>
+<td>4A B2B (IGST)</td>
+</tr>
+<tr>
+<td>#1042</td>
+<td>Consumer, no GSTIN</td>
+<td>Tamil Nadu</td>
+<td>Rs 1,20,000</td>
+<td>5 B2C large (IGST)</td>
+</tr>
+<tr>
+<td>#1043</td>
+<td>Consumer, no GSTIN</td>
+<td>Maharashtra</td>
+<td>Rs 2,500</td>
+<td>7, Maharashtra row at that rate (IGST)</td>
+</tr>
+<tr>
+<td>#1044</td>
+<td>Consumer, no GSTIN</td>
+<td>Kerala</td>
+<td>Rs 1,50,000</td>
+<td>7, Kerala row (CGST + SGST): own state, so no B2C large</td>
+</tr>
+<tr>
+<td>#1045</td>
+<td>Consumer, no GSTIN</td>
+<td>Maharashtra</td>
+<td>Rs 1,800, refunded in full</td>
+<td>Netted off the Maharashtra row in Table 7</td>
+</tr>
+</tbody>
+</table>
+<p>If #1042 were refunded, the seller would issue a credit note and report it in <strong>Table 9B</strong> as a credit note to an
+unregistered person, because the original sat in Table 5. A refund on #1041 would be a credit note to a registered
+person in Table 9B.</p>
+<h2>Refunds and credit notes</h2>
+<ul>
+<li><strong>B2C small (Table 7):</strong> the portal's GSTR-1 FAQ says these "supplies net of debit notes and credit notes are reported",
+  so you subtract refunds from that month's state-and-rate totals.</li>
+<li><strong>B2B and B2C large:</strong> each credit note is reported separately in Table 9B.</li>
+<li><strong>Deadline:</strong> section 34(2) of the CGST Act lets you declare a credit note no later than <strong>30 November</strong> after the end of
+  the financial year of the original sale, or the date you file the annual return, whichever is earlier. A refund on a
+  March 2026 sale must be in a return filed by 30 November 2026. After that, the tax on that sale can no longer be
+  reduced by a credit note.</li>
+</ul>
+<h2>Table 12: HSN summary, now split into B2B and B2C</h2>
+<p>From the May 2025 return, the portal shows Table 12 in two tabs, <strong>B2B supplies</strong> and <strong>B2C supplies</strong>, and the HSN code
+must be picked from a dropdown rather than typed. How many digits you need depends on your aggregate annual turnover
+(AATO): at least <strong>4 digits up to Rs 5 crore</strong> and at least <strong>6 digits above Rs 5 crore</strong>. So every product in your store
+needs an HSN code, and each sale's HSN line has to land in the right tab.</p>
+<h2>Table 13: documents issued</h2>
+<p>The GSTR-1 FAQ says that if you enter anything in Tables 4 to 10, 14 or 15, <strong>Table 13 is compulsory</strong>. It lists your
+invoice and credit note number ranges for the month, with how many were cancelled. Number your invoices in an unbroken
+series per financial year (a GST invoice number can be at most 16 characters) and this table is easy.</p>
+<h2>When it's due</h2>
+<p>GSTR-1 is due on the <strong>11th of the next month</strong> for monthly filers, and on the <strong>13th of the month after the quarter</strong>
+for quarterly filers.</p>
+<h2>Doing it from WooCommerce without retyping</h2>
+<p>You can work all of this out from a spreadsheet export of your orders, but it means sorting every order by GSTIN, state
+and invoice value each month, then adding up Table 7 per state and rate and building the HSN summary by hand.</p>
+<p>We make a free plugin, <strong>GSTR-1 Ready</strong>, that does the sorting inside WooCommerce: it issues numbered GST invoices and
+credit notes, collects and checks the buyer's GSTIN at checkout, and shows every table above filled in for any month,
+with warnings for missing HSN codes and invalid GSTINs.</p>
+<p><strong><a href="https://joyelgeorge.gumroad.com/l/gstr1-ready-pro" target="_blank" rel="noopener">GSTR-1 Ready Pro</a></strong> ($29 a year for one shop) adds the files: the
+GSTR-1 JSON you upload on the portal under Returns &gt; GSTR-1 &gt; Prepare Offline &gt; Upload, the GST Offline Tool CSVs, and
+your GSTR-3B outward supply figures. Accountants filing for several shops can use the
+<strong><a href="https://joyelgeorge.gumroad.com/l/gstr1-ready-pro-accountant" target="_blank" rel="noopener">Accountant plan</a></strong> ($79 a year, up to 5 sites).
+More on the <a href="/gstr1-json-woocommerce/">GSTR-1 JSON from WooCommerce</a> page.</p>
+<p><em>This guide explains the rules as published on the official sources below. It isn't tax advice; check your first
+return with your accountant.</em></p>
+<h2>Official sources</h2>
+<ul>
+<li>GST portal user manual, Form GSTR-1 (tables 4A, 5, 7, 8, 9B, 12, 13; B2C large limit from August 2024; Table 12 tabs from May 2025): <a href="https://tutorial.gst.gov.in/userguide/returns/Creation_of_Outward_Supplies_Return_in_GSTR-1.htm" target="_blank" rel="noopener">https://tutorial.gst.gov.in/userguide/returns/Creation_of_Outward_Supplies_Return_in_GSTR-1.htm</a></li>
+<li>GST portal FAQs on Form GSTR-1 (due dates, B2C small netted of credit notes, HSN digits by AATO, Table 13 compulsory): <a href="https://tutorial.gst.gov.in/userguide/returns/GSTR_1.htm" target="_blank" rel="noopener">https://tutorial.gst.gov.in/userguide/returns/GSTR_1.htm</a></li>
+<li>Section 34, CGST Act 2017 (credit notes, 30 November limit): <a href="https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/acts/2017_CGST_act/active/chapter7/section34_v1.00.html" target="_blank" rel="noopener">https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/acts/2017_CGST_act/active/chapter7/section34_v1.00.html</a></li>
+<li>Section 10, IGST Act 2017 (place of supply of goods): <a href="https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/acts/2017_IGST_Act/active/chapterv/section10_v1.00.html" target="_blank" rel="noopener">https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/acts/2017_IGST_Act/active/chapterv/section10_v1.00.html</a></li>
+<li>Notification No. 12/2024-Central Tax dated 10 July 2024 (B2C large limit Rs 2.5 lakh -&gt; Rs 1 lakh), as reported by Taxscan: <a href="https://www.taxscan.in/gstn-issues-advisory-on-reporting-supplies-to-unregistered-dealers-in-gstr-1-gstr-5/433979" target="_blank" rel="noopener">https://www.taxscan.in/gstn-issues-advisory-on-reporting-supplies-to-unregistered-dealers-in-gstr-1-gstr-5/433979</a></li>
+</ul>
+</div></article>
+<section class="wrap" style="max-width:1040px;padding-top:70px"><p class="eyebrow">The product for this</p><div class="rel"><a href="/gstr1-json-woocommerce/"><b>GSTR-1 Ready</b>A month of orders becomes the GSTR-1 file the GST portal accepts.</a></div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="lead-col"><span class="mark"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2.5" y="2.5" width="22" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="9.5" y="9.5" width="22" height="22" rx="3" fill="#7A8EFF"/></svg>RelicShift</span>
+<p class="big">Experience the shift.</p>
+<p style="margin:22px 0 0;max-width:460px;color:var(--nt2)">RelicShift builds focused software for online businesses and for the developers who run them.</p></div>
+<div class="col"><h2>Products</h2><ul><li><a href="/gstr1-json-woocommerce/">GSTR-1 Ready</a></li><li><a href="/e-invoice-woocommerce/">E-Invoice Ready</a></li><li><a href="/bulk-e-way-bill-woocommerce/">EWB Ready</a></li><li><a href="/partial-cod-woocommerce/">CODGate</a></li><li><a href="/headerglass/">HeaderGlass</a></li><li><a href="/tabsure/">Tabsure</a></li><li><a href="/gst-pro-pack/">GST Pro Pack</a></li></ul></div>
+<div class="col"><h2>Company</h2><ul><li><a href="/products/">All products</a></li><li><a href="/guides/">GST guides</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="mailto:support@relicshift.com">support@relicshift.com</a></li></ul>
+<p style="margin:16px 0 0;font-size:14px;color:var(--nt3)">Payments and licence keys are handled by Gumroad.</p></div>
+</div><div class="wrap legal">© 2027 RelicShift</div></footer>
+<script src="/site.js?v=20270101a" defer></script>
+</body></html>

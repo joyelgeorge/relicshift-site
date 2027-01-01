@@ -6,7 +6,7 @@
 
 Before this: bundle stage.js with three.js into assets/stage.js, and run tools/relief.py (see README.md).
 """
-import html, json, os, re, sys
+import glob, html, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -16,7 +16,10 @@ from previews import preview                       # noqa: E402
 
 BASE = "https://relicshift.com"
 SUPPORT = "support@relicshift.com"
-VER = "20261229d"
+VER = "20270101a"
+TODAY = "2027-01-01"
+# Visit counting is off unless the build is given a Cloudflare Web Analytics site token: --analytics=TOKEN
+ANALYTICS = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--analytics=")), "")
 MODE, DEPTH = "live", 0
 SEARCH = ('<meta name="claude:search" content="Preview of the RelicShift company website: an editorial deep navy site for '
           'WooCommerce GST plugins and Edge extensions. The home page is a scroll-driven 3D film with one glass device per product, a frosted layer that clears where you touch; '
@@ -55,6 +58,13 @@ def ld(*objs):
     return "".join(f'<script type="application/ld+json">{json.dumps(o, ensure_ascii=False)}</script>\n' for o in objs)
 
 
+def beacon():
+    if not ANALYTICS or MODE != "live":
+        return ""
+    return ("<script defer src=\"https://static.cloudflareinsights.com/beacon.min.js\" "
+            f"data-cf-beacon='{json.dumps({'token': ANALYTICS})}'></script>\n")
+
+
 def head(title, desc, path, extra="", inner=True, here=""):
     url = BASE + path
     right = (f'<a class="to-products" href="{U("/products/")}"{" aria-current=\"page\"" if here == "products" else ""}><span>All products</span> {ARROW}</a>')
@@ -69,7 +79,7 @@ def head(title, desc, path, extra="", inner=True, here=""):
 <meta property="og:type" content="website"><meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}">
 <meta property="og:site_name" content="RelicShift"><meta name="twitter:card" content="summary">
-{extra}</head><body{' class="inner"' if inner else ''}>
+{extra}{beacon()}</head><body{' class="inner"' if inner else ''}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="chrome{' solid' if inner else ''}"><div class="wrap">
 <a class="brand" href="{U('/')}" aria-label="RelicShift home">{MARK}<span>RelicShift</span></a>
@@ -87,9 +97,9 @@ def foot():
 <p class="big">Experience the shift.</p>
 <p style="margin:22px 0 0;max-width:460px;color:var(--nt2)">RelicShift builds focused software for online businesses and for the developers who run them.</p></div>
 <div class="col"><h2>Products</h2><ul>{prods}</ul></div>
-<div class="col"><h2>Company</h2><ul><li><a href="{U('/products/')}">All products</a></li><li><a href="mailto:{SUPPORT}">{SUPPORT}</a></li></ul>
+<div class="col"><h2>Company</h2><ul><li><a href="{U('/products/')}">All products</a></li><li><a href="{U('/guides/')}">GST guides</a></li><li><a href="{U('/privacy/')}">Privacy</a></li><li><a href="mailto:{SUPPORT}">{SUPPORT}</a></li></ul>
 <p style="margin:16px 0 0;font-size:14px;color:var(--nt3)">Payments and licence keys are handled by Gumroad.</p></div>
-</div><div class="wrap legal">© 2026 RelicShift</div></footer>
+</div><div class="wrap legal">© 2027 RelicShift</div></footer>
 <script src="{U('/site.js?v=' + VER)}" defer></script>
 </body></html>
 """
@@ -102,7 +112,11 @@ def finished(html_str):
 
 
 def actions(p, primary="Try for free", learn=True):
-    out = f'<a class="btn" href="{U(p["path"] + "#free")}">{primary} {ARROW}</a>'
+    # "Try for free" only where a free version can be installed today; otherwise the button opens the plans.
+    if p.get("free", {}).get("url"):
+        out = f'<a class="btn" href="{U(p["path"] + "#free")}">{primary} {ARROW}</a>'
+    else:
+        out = f'<a class="btn" href="{U(p["path"] + "#pricing")}">See plans {ARROW}</a>'
     if learn:
         out += f'<a class="text-link" href="{U(p["path"])}">Learn more</a>'
     return out
@@ -129,7 +143,7 @@ def home():
 <h2 class="h-l">Three tools. One key.</h2><p class="lead">{esc(PACK['line'])}</p>
 <div class="cta"><a class="btn" href="{U(PACK['path'])}">Discover the pack {ARROW}</a></div></div><div class="still">{preview('pack')}</div></div>""")
     principles = [("Your data stays where it lives.", "Our WooCommerce plugins make files on your own server. Orders are never sent to us, and there is no API account to hand over."),
-                  ("Start free. Upgrade when the work grows.", "Every product has a free version. Pro adds the bulk work, with a licence key and a full refund within 14 days."),
+                  ("Upgrade when the work grows.", "Our Edge extensions are free on Microsoft Edge Add-ons. Pro adds the bulk work, with a licence key and a full refund within 14 days."),
                   ("Nothing watches you.", "Our browser extensions carry no analytics, no ads and no remote code. The only network call is the Pro licence check.")]
     out = [head("RelicShift: software for online businesses", desc, "/", ld(org), inner=False)]
     out.append(f"""<section class="story" id="story" aria-label="RelicShift and its products" data-stage="{U('/assets/stage.js?v=' + VER)}" data-relic="{U('/assets/relic-1.jpg')}">
@@ -182,7 +196,7 @@ def products():
     out = [head("Products | RelicShift", desc, "/products/", ld(itemlist), here="products")]
     out.append(f"""<section class="wrap page-head"><p class="eyebrow">Our products</p>
 <h1 class="h-xl">Focused tools for the work that slows a business down.</h1>
-<p class="lead">Every product starts free. Try it on your own shop or browser, and move to Pro when the work grows.</p>
+<p class="lead">Focused tools for WooCommerce shops in India and for Microsoft Edge. Start with what you need, and move to Pro when the work grows.</p>
 <p class="cap">Product screens are shown in simplified form.</p></section>
 <div class="wrap catalog"><ol class="index" aria-label="Products">{''.join(index)}</ol><div class="frames">{''.join(frames)}</div></div>
 """)
@@ -226,8 +240,9 @@ def detail(p, content, is_pack=False):
         {"@type": "ListItem", "position": 2, "name": "Products", "item": BASE + "/products/"},
         {"@type": "ListItem", "position": 3, "name": p["name"], "item": url}]}
     pid = "pack" if is_pack else p["id"]
-    hero_actions = (f'<a class="btn" href="#pricing">See plans {ARROW}</a>' if is_pack else
-                    f'<a class="btn" href="#free">Try for free {ARROW}</a><a class="text-link" href="#pricing">See plans</a>')
+    has_free = (not is_pack) and bool(p["free"]["url"])
+    hero_actions = (f'<a class="btn" href="#free">Try for free {ARROW}</a><a class="text-link" href="#pricing">See plans</a>' if has_free else
+                    f'<a class="btn" href="#pricing">See plans {ARROW}</a>')
     out = [head(content["title"], content["description"], path, ld(app, faq, crumbs), here="")]
     out.append(f"""<section class="wrap p-hero"><div class="txt">
 <p class="crumb"><a href="{U('/')}">RelicShift</a> › <a href="{U('/products/')}">Products</a> › {esc(p['name'])}</p>
@@ -241,15 +256,19 @@ def detail(p, content, is_pack=False):
 {''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in content['faq'])}
 </div></article>
 <section class="pricing" id="pricing" aria-labelledby="h-pricing"><p class="eyebrow">Plans</p>
-<h2 class="h-l" id="h-pricing">{'Choose your pack' if is_pack else 'Start free. Upgrade when the work grows.'}</h2>
-{tiers(p, plans, None if is_pack else p['free'])}
+<h2 class="h-l" id="h-pricing">{'Choose your pack' if is_pack else ('Start free. Upgrade when the work grows.' if has_free else 'Choose your plan')}</h2>
+{tiers(p, plans, p['free'] if has_free else None)}
 <p class="fine">Prices are in US dollars; in India, Gumroad shows the price in rupees at checkout. Gumroad handles payment and tax and emails your licence key. Full refund if you reply to your receipt within 14 days.</p>
 """)
-    if p.get("kind") == "ext":
+    if p.get("kind") == "ext" and not p["free"]["url"]:
         out.append(f'<p class="soon">{esc(p["free"]["status"])} Pro unlocks the extension once it is listed.</p>')
     if not is_pack and p.get("kind") == "woo" and p["id"] in ("gstr1", "einvoice", "ewb"):
         out.append(f'<p class="fine">Need GSTR-1, e-invoices and e-way bills together? The <a href="{U(PACK["path"])}">GST Pro Pack</a> unlocks all three Pro plugins with one key.</p>')
     out.append("</section>\n")
+    guide = next((g for g in GUIDES if GUIDE_FOR.get(g["slug"]) == p["id"]), None)
+    if guide:
+        out.append(f'<section class="wrap" style="max-width:1040px;padding-top:70px"><p class="eyebrow">Guide</p><div class="rel">'
+                   f'<a href="{U(guide["path"])}"><b>{esc(guide["title"])}</b>{esc(guide["meta_description"])}</a></div></section>\n')
     rel = content.get("related") or []
     if rel:
         out.append('<section class="wrap" style="max-width:1040px;padding-top:70px"><p class="eyebrow">Also from RelicShift</p><div class="rel">' + "".join(
@@ -266,6 +285,86 @@ def notfound():
             f'<div class="cta"><a class="btn" href="{U("/")}">Go to the home page {ARROW}</a><a class="text-link" href="{U("/products/")}">All products</a></div></section>' + foot())
 
 
+# ---- GST guides (Markdown in src/guides/, copied from the marketing articles) ----
+GUIDES = []
+GUIDE_FOR = {"gstr1-tables-for-woocommerce-orders": "gstr1", "e-way-bill-courier-parcels-online-store": "ewb", "do-i-need-e-invoicing": "einvoice"}
+
+
+def load_guides():
+    import markdown
+    out = []
+    for f in sorted(glob.glob(os.path.join(HERE, "guides", "*.md"))):
+        raw = open(f, encoding="utf-8").read()
+        m = re.match(r"---\n(.*?)\n---\n", raw, re.S)
+        meta = {k.strip(): v.strip().strip('"') for k, v in (l.split(":", 1) for l in m[1].splitlines() if ":" in l)}
+        body = raw[m.end():]
+        body = re.sub(r"^# .*\n", "", body.lstrip(), count=1)
+        body = re.sub(r"(?<![(<\"])(https?://[^\s)<>]+[^\s)<>.,;:])", r"<\1>", body)   # bare source addresses become links
+        h = markdown.markdown(body, extensions=["tables"])
+        h = h.replace('href="https://relicshift.com/', 'href="/')
+        h = re.sub(r'<a href="(https?://[^"]+)">', r'<a href="\1" target="_blank" rel="noopener">', h)
+        out.append(dict(meta, html=h, path=f"/guides/{meta['slug']}/"))
+    return sorted(out, key=lambda g: g["date"], reverse=True)
+
+
+def localize(h):
+    return re.sub(r'href="(/[^"]*)"', lambda m: f'href="{U(m[1])}"', h)
+
+
+def guide_page(g):
+    global DEPTH
+    DEPTH = 2
+    url = BASE + g["path"]
+    art = {"@context": "https://schema.org", "@type": "Article", "headline": g["title"], "description": g["meta_description"],
+           "datePublished": g["date"], "dateModified": g["date"], "mainEntityOfPage": url,
+           "author": {"@type": "Organization", "name": "RelicShift", "url": BASE + "/"},
+           "publisher": {"@type": "Organization", "name": "RelicShift", "url": BASE + "/", "logo": {"@type": "ImageObject", "url": BASE + "/favicon.svg"}}}
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "RelicShift", "item": BASE + "/"},
+        {"@type": "ListItem", "position": 2, "name": "GST guides", "item": BASE + "/guides/"},
+        {"@type": "ListItem", "position": 3, "name": g["title"], "item": url}]}
+    prod = BY_ID.get(GUIDE_FOR.get(g["slug"], ""))
+    rel = (f'<section class="wrap" style="max-width:1040px;padding-top:70px"><p class="eyebrow">The product for this</p><div class="rel">'
+           f'<a href="{U(prod["path"])}"><b>{esc(prod["name"])}</b>{esc(prod["line"])}</a></div></section>\n') if prod else ""
+    when = __import__("datetime").date.fromisoformat(g["date"]).strftime("%-d %B %Y")
+    return (head(f'{g["title"]} | RelicShift', g["meta_description"], g["path"], ld(art, crumbs)) +
+            f'<section class="wrap page-head"><p class="crumb"><a href="{U("/")}">RelicShift</a> › <a href="{U("/guides/")}">GST guides</a></p>'
+            f'<h1 class="h-xl">{esc(g["title"])}</h1><p class="lead" style="max-width:760px">Published {when}</p></section>\n'
+            f'<article class="doc guide"><div class="doc-paper">\n{localize(g["html"])}\n</div></article>\n' + rel + foot())
+
+
+def guides_index(gs):
+    global DEPTH
+    DEPTH = 1
+    items = "".join(f'<a href="{U(g["path"])}"><b>{esc(g["title"])}</b>{esc(g["meta_description"])}</a>' for g in gs)
+    return (head("GST guides for WooCommerce sellers in India | RelicShift",
+                 "Plain guides to GSTR-1, e-way bills and e-invoicing for online shops in India, written from the official GST sources.", "/guides/") +
+            f'<section class="wrap page-head"><p class="eyebrow">GST guides</p><h1 class="h-xl">GST, explained for online shops.</h1>'
+            f'<p class="lead" style="max-width:760px">Plain answers to the GST questions online sellers in India ask most, written from the official sources and checked against the current rules.</p></section>\n'
+            f'<section class="wrap" style="max-width:1040px;padding-top:40px;padding-bottom:40px"><div class="rel guides-list">{items}</div></section>\n' + foot())
+
+
+def site_privacy():
+    global DEPTH
+    DEPTH = 1
+    counting = ("<h2>Visit counts</h2><p>We count visits with Cloudflare Web Analytics, which sets no cookies and does not track you across sites. "
+                "It uses no cookies or local storage and does not fingerprint visitors. We see totals only: pages read, referring sites, countries and browsers.</p>"
+                if ANALYTICS else
+                "<h2>Visit counts</h2><p>This website sets no cookies and runs no analytics or advertising scripts.</p>")
+    body = f"""<h2>This website</h2>
+<p>relicshift.com is hosted on Google Firebase Hosting, which keeps standard server logs (such as IP address, time and page requested) to deliver the site and keep it secure. Fonts load from Google Fonts.</p>
+{counting}
+<h2>Purchases</h2>
+<p>Our paid plans are sold through Gumroad, which acts as the seller of record and handles payment, tax and billing under its own privacy policy. We receive your name, email address and order details from Gumroad only to provide your licence and support.</p>
+<h2>Our products</h2>
+<p>Our WooCommerce plugins create files on your own server and do not send your orders to us. Our browser extensions have their own policies: <a href="{U('/privacy/headerglass.html')}">HeaderGlass</a> and <a href="{U('/privacy/tabsure.html')}">Tabsure</a>.</p>
+<h2>Contact</h2>
+<p>Questions or deletion requests: <a href="mailto:{SUPPORT}">{SUPPORT}</a>.</p>"""
+    return (head("Privacy | RelicShift", "How relicshift.com and RelicShift's products handle information.", "/privacy/") +
+            f'<section class="wrap page-head"><p class="eyebrow">Privacy</p><h1 class="h-xl">Privacy at RelicShift</h1>'
+            f'<p class="lead" style="max-width:760px">Effective {"1 January 2027"}.</p></section>\n<article class="doc"><div class="doc-paper">{body}</div></article>\n' + foot())
+
+
 def main():
     global MODE
     MODE = "preview" if "--preview" in sys.argv else "live"
@@ -276,6 +375,8 @@ def main():
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:
             f.write(text)
+    global GUIDES
+    gs = GUIDES = load_guides()
     write("style.css", CSS)
     write("site.js", JS)
     write("favicon.svg", FAVICON)
@@ -293,12 +394,17 @@ def main():
                            related=[BY_ID["tabsure" if p["id"] == "headerglass" else "headerglass"]])
         write(p["path"].strip("/") + "/index.html", detail(p, content))
     write(PACK["path"].strip("/") + "/index.html", detail(PACK, dict(EXTRA["pack"], related=[BY_ID["gstr1"], BY_ID["einvoice"], BY_ID["ewb"]]), is_pack=True))
+    for g in gs:
+        write(g["path"].strip("/") + "/index.html", guide_page(g))
+    write("guides/index.html", guides_index(gs))
+    write("privacy/index.html", site_privacy())
     write("404.html", notfound())
     if MODE == "live":
         write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
-        urls = ["/", "/products/"] + [p["path"] for p in PRODUCTS] + [PACK["path"]]
+        urls = (["/", "/products/"] + [p["path"] for p in PRODUCTS] + [PACK["path"], "/guides/"] + [g["path"] for g in gs]
+                + ["/privacy/", "/privacy/headerglass.html", "/privacy/tabsure.html"])
         write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-              + "".join(f"<url><loc>{BASE}{u}</loc><lastmod>2026-12-29</lastmod></url>\n" for u in urls) + "</urlset>\n")
+              + "".join(f"<url><loc>{BASE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     print("built", MODE, "into", os.path.normpath(out_dir))
 
 
