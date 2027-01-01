@@ -110,12 +110,10 @@ for quarterly filers.
 You can work all of this out from a spreadsheet export of your orders, but it means sorting every order by GSTIN, state
 and invoice value each month, then adding up Table 7 per state and rate and building the HSN summary by hand.
 
-We make a free plugin, **GSTR-1 Ready**, that does the sorting inside WooCommerce: it issues numbered GST invoices and
-credit notes, collects and checks the buyer's GSTIN at checkout, and shows every table above filled in for any month,
-with warnings for missing HSN codes and invalid GSTINs.
-
-**[GSTR-1 Ready Pro](https://joyelgeorge.gumroad.com/l/gstr1-ready-pro)** ($29 a year for one shop) adds the files: the
-GSTR-1 JSON you upload on the portal under Returns > GSTR-1 > Prepare Offline > Upload, the GST Offline Tool CSVs, and
+We make **[GSTR-1 Ready Pro](https://joyelgeorge.gumroad.com/l/gstr1-ready-pro)** ($29 a year for one shop), which
+does the sorting inside WooCommerce. It issues numbered GST invoices and credit notes, collects and checks the buyer's
+GSTIN at checkout, and shows every table above filled in for any month, with warnings for missing HSN codes and invalid
+GSTINs. It also makes the files: the GSTR-1 JSON you upload on the portal under Returns > GSTR-1 > Prepare Offline > Upload, the GST Offline Tool CSVs, and
 your GSTR-3B outward supply figures. Accountants filing for several shops can use the
 **[Accountant plan](https://joyelgeorge.gumroad.com/l/gstr1-ready-pro-accountant)** ($79 a year, up to 5 sites).
 More on the [GSTR-1 JSON from WooCommerce](https://relicshift.com/gstr1-json-woocommerce/) page.

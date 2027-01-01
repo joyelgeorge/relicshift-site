@@ -17,7 +17,7 @@ PAGES = [
  "sections": """
 <h2>How to make the GSTR-1 JSON file from WooCommerce</h2>
 <ol>
-<li>Install the free GSTR-1 Ready plugin and GSTR-1 Ready Pro (both come in the download). WooCommerce is the only other thing you need.</li>
+<li>Install GSTR-1 Ready and GSTR-1 Ready Pro, which both come in the Pro download. WooCommerce is the only other thing you need.</li>
 <li>Click <b>Set up GST rates</b> once. CGST and SGST (or UTGST) apply in your own state, IGST everywhere else.</li>
 <li>Add HSN or SAC codes to your products or categories. Customers can enter their GSTIN at checkout, and the plugin checks it.</li>
 <li>At filing time, open <b>WooCommerce &gt; GST Returns</b>, pick the month and click <b>Download GSTR-1 JSON</b>.</li>
@@ -34,8 +34,8 @@ PAGES = [
 <tr><td>12 HSN summary</td><td>Split into B2B and B2C, as the portal now asks</td></tr>
 <tr><td>13 Documents issued</td><td>Invoice and credit note number ranges, cancelled ones counted</td></tr>
 </table></div>
-<h2>Free plugin and Pro</h2>
-<p>The free plugin gives you GST rates, GSTIN at checkout, HSN codes, tax invoices numbered per financial year, credit notes, printable invoices and an on-screen GSTR-1 summary. <b>Pro adds the files you upload or hand over:</b></p>
+<h2>What the plugin does, and what Pro adds</h2>
+<p>GSTR-1 Ready gives you GST rates, GSTIN at checkout, HSN codes, tax invoices numbered per financial year, credit notes, printable invoices and an on-screen GSTR-1 summary. <b>Pro adds the files you upload or hand over:</b></p>
 <ul>
 <li>The GSTR-1 JSON for the portal</li>
 <li>GST Offline Tool CSV files (b2b, b2cl, b2cs, cdnr, cdnur, exemp, hsn, docs) in one zip</li>
@@ -73,8 +73,8 @@ PAGES = [
 </ol>
 <h2>Checked before you upload</h2>
 <p>Each e-way bill is checked against the portal's rules first: GSTINs, PIN codes against states, HSN codes, transport mode and vehicle details, distance and invoice values. You fix problems in WooCommerce, not after the portal rejects the file.</p>
-<h2>Free plugin and Pro</h2>
-<p>The free EWB Ready plugin handles one order at a time: an e-way bill box on the order, the same checks, a one-order JSON download, and the e-way bill number saved back and printed on the invoice. <b>Pro is for when you ship more than a few orders a day:</b></p>
+<h2>What the plugin does, and what Pro adds</h2>
+<p>EWB Ready on its own handles one order at a time: an e-way bill box on the order, the same checks, a one-order JSON download, and the e-way bill number saved back and printed on the invoice. <b>Pro is for when you ship more than a few orders a day:</b></p>
 <ul>
 <li>One bulk JSON for up to 500 orders</li>
 <li>The E-way bills page with every order still waiting for one</li>
@@ -84,7 +84,7 @@ PAGES = [
 """,
  "faq": [
   ("Does it generate e-way bills on the portal directly?", "No. It makes the bulk JSON file in the portal's format; you upload it yourself on the e-way bill portal. Nothing is sent from your website to the government."),
-  ("Do I need GSTR-1 Ready too?", "Yes. EWB Ready uses the GST invoice that the free GSTR-1 Ready plugin makes. All three plugins are in the Pro download."),
+  ("Do I need GSTR-1 Ready too?", "Yes. EWB Ready uses the GST invoice that GSTR-1 Ready makes. All three plugins are in the Pro download."),
   ("Which orders need an e-way bill?", "Generally goods moved with a consignment value above Rs 50,000. The E-way bills page lists invoiced orders over the threshold so nothing is missed. Check your state's rules for intra-state movement."),
   ("Can I add the e-way bill number back to the order?", "Yes. Paste it in and it is saved on the order and printed on the tax invoice."),
  ],
@@ -111,8 +111,8 @@ PAGES = [
 </ol>
 <h2>Checked before the portal sees it</h2>
 <p>Each e-invoice is checked against the portal's rules: GSTIN check digits, invoice number format, dates and the 30-day reporting rule, PIN codes against states, HSN codes, allowed tax rates, item limits and round-off. Discounts are spread into item lines so the tax matches the order.</p>
-<h2>Free plugin and Pro</h2>
-<p>The free E-Invoice Ready plugin does one order at a time and prints the IRN and QR on the invoice. <b>Pro adds the bulk work:</b></p>
+<h2>What the plugin does, and what Pro adds</h2>
+<p>E-Invoice Ready on its own does one order at a time and prints the IRN and QR on the invoice. <b>Pro adds the bulk work:</b></p>
 <ul>
 <li>One file for up to 1,000 invoices and credit notes, split under 2 MB</li>
 <li>Credit notes for refunds, linked to the original invoice</li>
@@ -155,8 +155,8 @@ PAGES = [
 <li><b>"Check delivery to your PIN" box</b> on product pages: place, COD yes or no, and usual delivery days.</li>
 <li><b>Discount for paying online,</b> phone, email and PIN blocklists, a "Returned (RTO)" order status and a log of every hidden COD offer.</li>
 </ul>
-<h2>Free CODGate and Pro</h2>
-<p>The free CODGate plugin decides when COD is offered: by order amount, PIN codes (exact, ranges or prefixes), your courier's PIN serviceability sheet, state, city, user role, shipping method and products, with an optional COD fee. It can import your rules from Smart COD for WooCommerce in one click. Pro adds everything above for Indian stores. Both plugins are in the download.</p>
+<h2>What CODGate does, and what Pro adds</h2>
+<p>CODGate on its own decides when COD is offered: by order amount, PIN codes (exact, ranges or prefixes), your courier's PIN serviceability sheet, state, city, user role, shipping method and products, with an optional COD fee. It can import your rules from Smart COD for WooCommerce in one click. Pro adds everything above for Indian stores. Both plugins are in the download.</p>
 """,
  "faq": [
   ("Do I need a new payment gateway for the advance?", "No. The advance is paid through whatever online gateway your store already has."),
