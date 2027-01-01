@@ -1,4 +1,4 @@
-# Products and plans shown on the site. Gumroad slugs as checked live on 29 Dec 2026; Edge Add-ons listings (1.0.0) checked 1 Jan 2027.
+# Products and plans shown on the site. Gumroad slugs as checked live on 29 Dec 2026 (5-site pack public 1 Jan 2027); Edge Add-ons listings (1.0.0) checked 1 Jan 2027.
 G = "https://joyelgeorge.gumroad.com/l/"
 
 # free: where the free version is today. url None = not listed yet, so "Try for free" leads to the product's own page.
@@ -36,7 +36,7 @@ PRODUCTS = [
 ]
 PACK = {"id": "pack", "name": "GST Pro Pack", "path": "/gst-pro-pack/",
         "line": "GSTR-1 Ready, E-Invoice Ready and EWB Ready Pro, unlocked by one licence key.",
-        "plans": [("1 site", "Instead of $97 separately", "$69", "a year", "gst-pro-pack")]}  # 5-site pack (gst-pro-pack-5-sites, $179) returns once it is published on Gumroad
+        "plans": [("1 site", "Instead of $97 separately", "$69", "a year", "gst-pro-pack"), ("Up to 5 sites", "Instead of $257 separately", "$179", "a year", "gst-pro-pack-5-sites")]}
 
 # Detail-page text for the products without a search page of their own (from the earlier product page drafts, 29 Dec).
 EXTRA = {
@@ -116,7 +116,7 @@ EXTRA = {
 <li><b>EWB Ready Pro:</b> one bulk e-way bill JSON for up to 500 orders, with saved transporters.</li>
 </ul>
 <h2>How the key works</h2>
-<p>One licence key from Gumroad unlocks all three Pro plugins. The pack covers one WooCommerce site. For several sites, each Pro plugin also has its own multi-site plan.</p>
+<p>One licence key from Gumroad unlocks all three Pro plugins. The 1-site plan covers one WooCommerce site; the 5-site plan covers up to five, for accountants and agencies.</p>
 """,
   "faq": [("Can I start with one plugin and add the pack later?", "Yes. Each Pro plugin is also sold on its own; the pack is the lower price when you need all three."),
           ("Does it file returns for me?", "No. The plugins make the files; you upload them on the GST, e-invoice and e-way bill portals with your own login.")]},
