@@ -36,7 +36,7 @@ PRODUCTS = [
 ]
 PACK = {"id": "pack", "name": "GST Pro Pack", "path": "/gst-pro-pack/",
         "line": "GSTR-1 Ready, E-Invoice Ready and EWB Ready Pro, unlocked by one licence key.",
-        "plans": [("1 site", "Instead of $97 separately", "$69", "a year", "gst-pro-pack"), ("Up to 5 sites", "Instead of $257 separately", "$179", "a year", "gst-pro-pack-5-sites")]}
+        "plans": [("1 site", "Instead of $97 separately", "$69", "a year", "gst-pro-pack"), ("5 sites", "Up to five sites, instead of $257 separately", "$179", "a year", "gst-pro-pack-5-sites")]}
 
 # Detail-page text for the products without a search page of their own (from the earlier product page drafts, 29 Dec).
 EXTRA = {

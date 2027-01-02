@@ -67,7 +67,7 @@ def beacon():
 
 def head(title, desc, path, extra="", inner=True, here=""):
     url = BASE + path
-    right = (f'<a class="to-products" href="{U("/products/")}"{" aria-current=\"page\"" if here == "products" else ""}><span>All products</span> {ARROW}</a>')
+    right = (f'<a class="to-products" aria-label="All products" href="{U("/products/")}"{" aria-current=\"page\"" if here == "products" else ""}><span>All products</span> {ARROW}</a>')
     return f"""<!doctype html>
 <html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title>{SEARCH if MODE == "preview" else ""}<meta name="description" content="{esc(desc)}">
